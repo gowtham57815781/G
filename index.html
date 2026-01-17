@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinity & Beyond | Happy Birthday ❤️</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --primary: #ff4d6d; --secondary: #ff8fa3; --soft-pink: #fff0f3; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--soft-pink); color: #333; overflow-x: hidden; }
+        .romantic-font { font-family: 'Dancing Script', cursive; }
+        
+        /* Glassmorphism Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+        }
+
+        /* Floating Hearts Animation */
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        .heart-particle {
+            position: fixed; bottom: -5%; animation: float linear infinite; z-index: -1; color: var(--secondary);
+        }
+
+        /* Smooth Scroll */
+        html { scroll-behavior: smooth; }
+
+        /* Custom Gradient Text */
+        .gradient-text {
+            background: linear-gradient(to right, #ff4d6d, #c9184a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body x-data="{ page: 'home', mobileMenu: false }">
+
+    <div id="hearts-bg"></div>
+
+    <nav class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] md:w-[80%] glass px-6 py-3 flex justify-between items-center shadow-lg">
+        <div class="text-2xl font-bold gradient-text romantic-font">Forever Yours</div>
+        
+        <div class="hidden md:flex space-x-6 text-[10px] uppercase font-bold tracking-widest text-gray-600">
+            <button @click="page = 'home'" class="hover:text-pink-500 transition">Home</button>
+            <button @click="page = 'story'" class="hover:text-pink-500 transition">Story</button>
+            <button @click="page = 'gallery'" class="hover:text-pink-500 transition">Gallery</button>
+            <button @click="page = 'letters'" class="hover:text-pink-500 transition">Letters</button>
+            <button @click="page = 'quiz'" class="hover:text-pink-500 transition">Fun</button>
+            <button @click="page = 'wishes'" class="hover:text-pink-500 transition">Wishes</button>
+        </div>
+
+        <button @click="mobileMenu = !mobileMenu" class="md:hidden text-pink-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </nav>
+
+    <div x-show="mobileMenu" x-transition x-cloak class="fixed inset-0 z-40 glass flex flex-col items-center justify-center space-y-6 text-xl font-bold">
+        <button @click="page = 'home'; mobileMenu = false">Home</button>
+        <button @click="page = 'story'; mobileMenu = false">Our Story</button>
+        <button @click="page = 'gallery'; mobileMenu = false">Gallery</button>
+        <button @click="page = 'quiz'; mobileMenu = false">Quiz</button>
+        <button @click="mobileMenu = false" class="text-pink-600">Close ×</button>
+    </div>
+
+    <main x-show="page === 'home'" class="min-h-screen flex flex-col items-center justify-center text-center px-6" x-transition.opacity.duration.500ms>
+        <h2 data-aos="fade-up" class="text-gray-400 uppercase tracking-[0.4em] text-xs mb-4">Celebrating Your Day</h2>
+        <h1 data-aos="zoom-in" data-aos-delay="200" class="text-6xl md:text-9xl font-bold mb-6 tracking-tighter">HBD. <span class="romantic-font gradient-text font-light">My Love</span></h1>
+        
+        <div class="flex space-x-6 md:space-x-12 mb-12 glass p-8 shadow-xl" data-aos="fade-up">
+            <div class="text-center"><span id="d" class="text-4xl font-light">00</span><p class="text-[10px] uppercase text-gray-500 font-bold">Days</p></div>
+            <div class="text-center"><span id="h" class="text-4xl font-light">00</span><p class="text-[10px] uppercase text-gray-500 font-bold">Hrs</p></div>
+            <div class="text-center"><span id="m" class="text-4xl font-light">00</span><p class="text-[10px] uppercase text-gray-500 font-bold">Mins</p></div>
+        </div>
+
+        <button @click="page = 'story'" class="px-10 py-4 bg-gray-900 text-white rounded-full hover:bg-pink-600 transition-all shadow-2xl tracking-widest text-xs font-bold">START THE JOURNEY</button>
+    </main>
+
+    <section x-show="page === 'story'" class="pt-32 px-6 pb-20 max-w-4xl mx-auto" x-transition.opacity>
+        <h2 class="text-5xl text-center romantic-font gradient-text mb-16">The Timeline of Us</h2>
+        <div class="space-y-12">
+            <div class="glass p-8 flex flex-col md:flex-row items-center gap-6" data-aos="fade-right">
+                <div class="text-3xl font-bold text-pink-200">01</div>
+                <div>
+                    <h3 class="text-xl font-bold">The First Meeting</h3>
+                    <p class="text-gray-600 italic mt-2">"Placeholder for your beautiful memory of how you both met. It was magical..."</p>
+                </div>
+            </div>
+            <div class="glass p-8 flex flex-col md:flex-row items-center gap-6" data-aos="fade-left">
+                <div class="text-3xl font-bold text-pink-200">02</div>
+                <div>
+                    <h3 class="text-xl font-bold">First Date</h3>
+                    <p class="text-gray-600 italic mt-2">"A small note about your first date, the place, and how nervous you were."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section x-show="page === 'gallery'" class="pt-32 px-6 pb-20 max-w-6xl mx-auto" x-transition.opacity>
+        <h2 class="text-5xl text-center romantic-font gradient-text mb-16">Gallery of Memories</h2>
+        <div class="columns-1 md:columns-3 gap-4 space-y-4">
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=500" class="rounded-3xl shadow-lg w-full" data-aos="zoom-in">
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=500" class="rounded-3xl shadow-lg w-full" data-aos="zoom-in">
+            <img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?q=80&w=500" class="rounded-3xl shadow-lg w-full" data-aos="zoom-in">
+            <div class="glass h-64 flex items-center justify-center text-gray-400 italic">Add more photos here...</div>
+        </div>
+    </section>
+
+    <section x-show="page === 'letters'" class="pt-32 px-6 pb-20 max-w-2xl mx-auto" x-transition.opacity>
+        <h2 class="text-5xl text-center romantic-font gradient-text mb-12">Love Notes</h2>
+        <div class="space-y-8">
+            <div class="glass p-8 shadow-xl rotate-1 hover:rotate-0 transition duration-500">
+                <p class="romantic-font text-2xl leading-relaxed text-gray-700">
+                    "My Love, you are the best thing that ever happened to me. On your birthday, I want to promise you that..."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section x-show="page === 'quiz'" class="h-screen flex items-center justify-center px-6" x-transition.scale>
+        <div class="glass p-10 max-w-md w-full text-center shadow-2xl">
+            <h2 class="text-2xl font-bold mb-8">How well do you know us?</h2>
+            <div class="space-y-4">
+                <p id="q" class="text-gray-600 mb-6">What is our anniversary month?</p>
+                <button onclick="ans(true)" class="w-full py-4 border border-pink-200 rounded-2xl hover:bg-pink-500 hover:text-white transition">February</button>
+                <button onclick="ans(false)" class="w-full py-4 border border-pink-200 rounded-2xl hover:bg-pink-500 hover:text-white transition">December</button>
+            </div>
+            <p id="res" class="mt-8 font-bold text-pink-600"></p>
+        </div>
+    </section>
+
+    <div class="fixed bottom-8 right-8 z-50">
+        <button onclick="toggleMusic()" id="musicBtn" class="w-14 h-14 bg-white rounded-full shadow-2xl flex items-center justify-center text-xl hover:scale-110 transition">🎵</button>
+    </div>
+    <audio id="player" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Generate Hearts
+        const container = document.getElementById('hearts-bg');
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart-particle';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            heart.style.delay = Math.random() * 5 + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            container.appendChild(heart);
+        }
+
+        // Countdown (Update your birthday date here)
+        const bday = new Date("2026-02-14T00:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = bday - now;
+            document.getElementById('d').innerText = Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById('h').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            document.getElementById('m').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+        }, 1000);
+
+        // Music Toggle
+        function toggleMusic() {
+            const p = document.getElementById('player');
+            const btn = document.getElementById('musicBtn');
+            p.paused ? p.play() : p.pause();
+            btn.innerText = p.paused ? '🎵' : '⏸️';
+        }
+
+        // Quiz Logic
+        function ans(correct) {
+            const res = document.getElementById('res');
+            res.innerText = correct ? "Correct! ❤️ You're the best!" : "Try again, Love! ❌";
+        }
+    </script>
+</body>
+</html>
+
